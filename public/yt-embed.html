@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>TEDx Talk</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { height: 100%; background: #000000; color: #ffffff; overflow: hidden; }
+      #player { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; }
+      iframe { width: 100%; height: 100%; border: 0; background: #000000; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="player">
+      <iframe
+        id="yt-iframe"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+        allowfullscreen
+      ></iframe>
+    </div>
+    <script>
+      (function () {
+        var YT_ID_REGEX = /^[A-Za-z0-9_-]{11}$/;
+
+        function getVideoId() {
+          try {
+            var url = new URL(window.location.href);
+            var v = url.searchParams.get('v');
+            return v && YT_ID_REGEX.test(v) ? v : null;
+          } catch (e) {
+            return null;
+          }
+        }
+
+        var videoId = getVideoId();
+        var iframe = document.getElementById('yt-iframe');
+
+        if (!videoId || !iframe) return;
+
+        iframe.src =
+          'https://www.youtube-nocookie.com/embed/' +
+          encodeURIComponent(videoId) +
+          '?autoplay=1&playsinline=1&rel=0&modestbranding=1';
+      })();
+    </script>
+  </body>
+</html>

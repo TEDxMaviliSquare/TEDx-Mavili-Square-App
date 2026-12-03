@@ -1,0 +1,283 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* =========================================================================
+     Decoupled Dark Auditorium Brand Tokens
+     ========================================================================= */
+
+  /* Theater Dark Surfaces */
+  --surface-ground: #070709;     /* Deep void black */
+  --surface-primary: #111116;    /* Card base */
+  --surface-secondary: #181822;  /* Elevated sheets, popovers */
+  --surface-tertiary: #242432;   /* Interactive borders, chip pills */
+  --surface-scanner: #ffffff;    /* High-contrast pure white ticket container */
+
+  /* Signature Event Accent */
+  --color-accent: #eb0028;
+  --color-accent-hover: #ff1a3d;
+  --color-accent-subtle: rgba(235, 0, 40, 0.18);
+  --color-accent-glow: rgba(235, 0, 40, 0.35);
+
+  /* Live Stage Indicator Tokens */
+  --color-live: #10b981;
+  --color-live-subtle: rgba(16, 185, 129, 0.18);
+  --color-live-glow: rgba(16, 185, 129, 0.4);
+
+  /* Typography Colors */
+  --text-primary: #f4f4f6;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+
+  /* Borders & Dividers */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+
+  /* Safe Area Tokens
+     Prefer Capacitor's injected `--safe-area-inset-*` (Android 15/16 edge-to-edge),
+     fall back to `env(safe-area-inset-*)`, then 0. */
+  --sat: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --sab: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --sal: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+  --sar: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+}
+
+/* Base Mobile & Theater Optimizations */
+html,
+body {
+  background-color: var(--surface-ground);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* No rubber-band bounce around the fixed header + bottom dock */
+  overscroll-behavior-y: none;
+  /* Long-press never highlights UI labels or triggers Safari image popups */
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  /* Eliminate tap delay */
+  touch-action: manipulation;
+}
+
+/* `overscroll-behavior` is not inherited: apply to scroll containers too */
+html,
+body,
+main,
+[class*="overflow-y-auto"],
+[class*="overflow-auto"],
+.overscroll-y-none {
+  overscroll-behavior-y: none;
+}
+
+/* Locked-down UI chrome: no selection, no long-press callout */
+button,
+a,
+nav,
+label,
+img,
+[role="button"],
+.glass-card,
+.glass-card-live,
+.glass-hero,
+.glass-pill,
+.glass-modal,
+.vision-nav-capsule,
+.scanner-card {
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Android 15/16 edge-to-edge bottom dock: clear system nav/gesture bar */
+.bottom-dock {
+  padding-bottom: calc(0.5rem + var(--sab, 0px));
+  margin-bottom: calc(0.75rem + var(--sab, 0px));
+}
+
+/* `touch-action` is not inherited: apply to every interactive element */
+button,
+a,
+nav,
+label,
+input,
+select,
+textarea,
+[role="button"],
+.glass-pill,
+.vision-nav-capsule,
+.vision-nav-capsule * {
+  touch-action: manipulation;
+}
+
+/* Re-allow selection only where it is a real input (or explicit opt-in) */
+input,
+textarea {
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+.selectable {
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+/* Custom Minimal Theater Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--surface-tertiary);
+  border-radius: 9999px;
+}
+
+/* Safe Area Utility Classes */
+@layer utilities {
+  .pt-safe {
+    padding-top: max(var(--sat), 0.75rem);
+  }
+  .pb-safe {
+    padding-bottom: max(var(--sab), 1rem);
+  }
+  .pl-safe {
+    padding-left: var(--sal);
+  }
+  .pr-safe {
+    padding-right: var(--sar);
+  }
+  .top-safe {
+    top: var(--sat);
+  }
+  .bottom-safe {
+    bottom: var(--sab);
+  }
+
+  /* Scanner container high-contrast styling */
+  .scanner-card {
+    background-color: var(--surface-scanner) !important;
+    color: #000000 !important;
+    box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.95), 0 0 40px rgba(255, 255, 255, 0.1);
+  }
+
+  /* 3D Glassmorphic Surface with physical top specular highlight and undercut shadow */
+  .glass-card {
+    background: linear-gradient(180deg, rgba(26, 26, 34, 0.75) 0%, rgba(16, 16, 22, 0.85) 100%);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow:
+      0 10px 25px -6px rgba(0, 0, 0, 0.7),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+      inset 0 -1px 0 0 rgba(0, 0, 0, 0.45);
+  }
+
+  /* Live Session Card with TEDx Red Glow */
+  .glass-card-live {
+    background: linear-gradient(180deg, rgba(45, 12, 18, 0.82) 0%, rgba(22, 10, 14, 0.9) 100%);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(235, 0, 40, 0.65);
+    box-shadow:
+      0 0 28px -4px rgba(235, 0, 40, 0.55),
+      0 10px 25px -6px rgba(0, 0, 0, 0.7),
+      inset 0 1px 0 0 rgba(255, 80, 100, 0.3),
+      inset 0 -1px 0 0 rgba(0, 0, 0, 0.45);
+  }
+
+  /* Prominent 3D Hero Surface with molded specular depth */
+  .glass-hero {
+    background: linear-gradient(180deg, rgba(30, 30, 42, 0.85) 0%, rgba(18, 18, 25, 0.92) 100%);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+      0 16px 35px -8px rgba(0, 0, 0, 0.85),
+      inset 0 1.5px 0 0 rgba(255, 255, 255, 0.22),
+      inset 0 -1.5px 0 0 rgba(0, 0, 0, 0.5);
+  }
+
+  /* Interactive 3D Pill button */
+  .glass-pill {
+    background: rgba(30, 30, 42, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow:
+      0 4px 12px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .glass-pill:active {
+    transform: scale(0.97);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Glass Modal Overlay */
+  .glass-modal {
+    background: rgba(14, 14, 20, 0.88);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow:
+      0 25px 60px -12px rgba(0, 0, 0, 0.9),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+  }
+
+  /* VisionOS Spatial Floating Glass Capsule */
+  .vision-nav-capsule {
+    background: rgba(18, 18, 24, 0.82);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+      0 16px 36px -6px rgba(0, 0, 0, 0.8),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+      inset 0 -1px 0 0 rgba(0, 0, 0, 0.6);
+  }
+
+  /* VisionOS 3D Volumetric Glass Bubble (Active Tab) - Zero Neon Glow, Pure Light Physics */
+  .vision-active-bubble {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.08) 48%,
+      rgba(0, 0, 0, 0.22) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow:
+      inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.6),  /* Sharp top specular bevel */
+      inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.55),       /* Bottom dark undercut */
+      0 4px 10px -1px rgba(0, 0, 0, 0.7),             /* Physical cast shadow */
+      0 1px 3px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* Slow 2s ping for live UP NEXT pulse */
+@keyframes ping-slow {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  75%, 100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.animate-ping-slow {
+  animation: ping-slow 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Ticket card diagonal sheen slide */
+@keyframes sheen-slide {
+  0% {
+    transform: translateX(-100%) rotate(0deg);
+  }
+  100% {
+    transform: translateX(100%) rotate(0deg);
+  }
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">TEDx Mavili Square</string>
+    <string name="title_activity_main">TEDx Mavili Square</string>
+    <string name="package_name">com.tedx.companion</string>
+    <string name="custom_url_scheme">com.tedx.companion</string>
+</resources>

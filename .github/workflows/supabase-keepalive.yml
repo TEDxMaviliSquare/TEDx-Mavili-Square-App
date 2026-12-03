@@ -1,0 +1,27 @@
+name: Supabase Keep-Alive
+
+# Prevents Supabase Free Tier from auto-pausing the database after 7 days
+# of inactivity. Sends a lightweight GET request to live_control every hour.
+on:
+  schedule:
+    - cron: '0 * * * *'  # Every hour
+  workflow_dispatch:  # Allow manual trigger
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Keep Supabase database awake
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+            "${{ secrets.SUPABASE_URL }}/rest/v1/live_control?select=id&limit=1" \
+            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}")
+
+          if [ "$STATUS" = "200" ]; then
+            echo "Supabase database is awake (HTTP $STATUS)"
+          else
+            echo "Supabase database returned HTTP $STATUS"
+            exit 1
+          fi
