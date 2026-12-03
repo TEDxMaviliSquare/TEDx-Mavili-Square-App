@@ -8,6 +8,8 @@
 
 CREATE OR REPLACE FUNCTION increment_live_control_version(table_name TEXT)
 RETURNS INT AS $$
+DECLARE
+  result INT;
 BEGIN
   CASE table_name
     WHEN 'schedule' THEN
